@@ -77,7 +77,6 @@ export class UnauthorizedError extends Error {
   }
 }
 
-
 export class NotFoundError extends Error {
   constructor({ cause, message, action }) {
     super(message || "Não foi possivel encontrar este recurso no sistema.", {
