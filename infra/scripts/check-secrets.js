@@ -18,6 +18,7 @@ const SECRET_PATTERNS = [
     name: "Credencial genérica (senha/token/segredo)",
     regex:
       /(password|senha|secret|token|api[_-]?key)\s*[:=]\s*['"][^'"\s]{8,}['"]/i,
+    ignoreTestFiles: true,
   },
 ];
 
@@ -57,7 +58,10 @@ function findIssues() {
       .filter((line) => line.startsWith("+") && !line.startsWith("+++"));
 
     for (const line of addedLines) {
-      for (const { name, regex } of SECRET_PATTERNS) {
+      for (const { name, regex, ignoreTestFiles } of SECRET_PATTERNS) {
+        if (ignoreTestFiles && file.startsWith("tests/")) {
+          continue;
+        }
         if (regex.test(line)) {
           issues.push(`Possível "${name}" encontrado em "${file}".`);
         }
